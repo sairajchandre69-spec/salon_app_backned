@@ -22,13 +22,12 @@ export interface ServiceAttributes {
 
 // 2. Service Creation Attributes
 export interface ServiceCreationAttributes
-  extends Optional<ServiceAttributes, 'id' | 'image' | 'is_active' | 'created_at' | 'updated_at'> {}
+  extends Optional<ServiceAttributes, 'id' | 'image' | 'is_active' | 'created_at' | 'updated_at'> { }
 
 // 3. Service Model Class
 export class Service
   extends Model<ServiceAttributes, ServiceCreationAttributes>
-  implements ServiceAttributes
-{
+  implements ServiceAttributes {
   declare id: number;
   declare service_name: string;
   declare description: string;
@@ -51,7 +50,7 @@ export class Service
 Service.init(
   {
     id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
       allowNull: false,
@@ -89,7 +88,7 @@ Service.init(
       comment: 'Price in local currency (DECIMAL 10,2)',
     },
     duration_minutes: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: false,
       validate: {
         isInt: { msg: 'Duration must be an integer' },
@@ -118,7 +117,6 @@ Service.init(
     underscored: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
-    engine: 'InnoDB',
     indexes: [
       {
         name: 'idx_services_name',

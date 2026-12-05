@@ -45,7 +45,7 @@ export class RefreshToken
 RefreshToken.init(
   {
     id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
       allowNull: false,
@@ -66,7 +66,7 @@ RefreshToken.init(
       comment: 'Polymorphic user discriminator (customer or admin)',
     },
     user_id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: false,
       comment: 'ID of the corresponding customer or admin',
     },
@@ -90,7 +90,6 @@ RefreshToken.init(
     underscored: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
-    engine: 'InnoDB',
     indexes: [
       {
         unique: true,

@@ -32,13 +32,12 @@ export interface BookingCreationAttributes
   extends Optional<
     BookingAttributes,
     'id' | 'staff_id' | 'status' | 'customer_note' | 'rejection_reason' | 'created_at' | 'updated_at'
-  > {}
+  > { }
 
 // 3. Booking Model Class
 export class Booking
   extends Model<BookingAttributes, BookingCreationAttributes>
-  implements BookingAttributes
-{
+  implements BookingAttributes {
   declare id: number;
   declare customer_id: number;
   declare service_id: number;
@@ -67,14 +66,14 @@ export class Booking
 Booking.init(
   {
     id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
       allowNull: false,
       comment: 'Primary key for booking transaction',
     },
     customer_id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: false,
       references: {
         model: 'customers',
@@ -85,7 +84,7 @@ Booking.init(
       comment: 'Foreign key referencing customer who booked',
     },
     service_id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: false,
       references: {
         model: 'services',
@@ -96,7 +95,7 @@ Booking.init(
       comment: 'Foreign key referencing service requested',
     },
     staff_id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: true,
       defaultValue: null,
       references: {
@@ -152,7 +151,6 @@ Booking.init(
     underscored: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
-    engine: 'InnoDB',
     indexes: [
       {
         name: 'idx_bookings_customer_id',

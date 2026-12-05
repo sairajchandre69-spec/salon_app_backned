@@ -1,5 +1,6 @@
 import { Op } from 'sequelize';
 import { Service } from '../models';
+import { env } from '../config/env';
 import { NotFoundError, BadRequestError } from '../utils/errors';
 
 export interface CreateServiceInput {
@@ -107,9 +108,10 @@ export class AdminServiceService {
 
     if (options.search && options.search.trim()) {
       const searchTerm = `%${options.search.trim()}%`;
+      const likeOp = env.DB_DIALECT === 'postgres' ? Op.iLike : Op.like;
       where[Op.or as unknown as string] = [
-        { service_name: { [Op.like]: searchTerm } },
-        { description: { [Op.like]: searchTerm } },
+        { service_name: { [likeOp]: searchTerm } },
+        { description: { [likeOp]: searchTerm } },
       ];
     }
 

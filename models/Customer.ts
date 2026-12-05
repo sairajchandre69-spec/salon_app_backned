@@ -80,7 +80,7 @@ export class Customer
 Customer.init(
   {
     id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
       allowNull: false,
@@ -151,7 +151,6 @@ Customer.init(
     underscored: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
-    engine: 'InnoDB',
     indexes: [
       {
         unique: true,

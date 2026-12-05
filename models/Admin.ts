@@ -58,7 +58,7 @@ export class Admin
 Admin.init(
   {
     id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
       allowNull: false,
@@ -119,7 +119,6 @@ Admin.init(
     underscored: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
-    engine: 'InnoDB',
     indexes: [
       {
         unique: true,

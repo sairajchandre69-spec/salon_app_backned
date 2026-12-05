@@ -4,18 +4,29 @@ import path from 'path';
 // Load environment variables from .env file
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
+export type DbDialect = 'postgres' | 'mysql';
+
+const dbDialect: DbDialect =
+  process.env.DB_DIALECT === 'mysql' ? 'mysql' : 'postgres';
+
 export const env = {
   NODE_ENV: process.env.NODE_ENV || 'development',
   PORT: parseInt(process.env.PORT || '5000', 10),
   HOST: process.env.HOST || '0.0.0.0',
 
   // Database
+  DATABASE_URL: process.env.DATABASE_URL || '',
   DB_HOST: process.env.DB_HOST || '127.0.0.1',
-  DB_PORT: parseInt(process.env.DB_PORT || '3306', 10),
-  DB_NAME: process.env.DB_NAME || 'service_booking_db',
-  DB_USER: process.env.DB_USER || 'root',
+  DB_PORT: parseInt(process.env.DB_PORT || (dbDialect === 'postgres' ? '5432' : '3306'), 10),
+  DB_NAME: process.env.DB_NAME || 'postgres',
+  DB_USER: process.env.DB_USER || 'postgres',
   DB_PASSWORD: process.env.DB_PASSWORD || '',
-  DB_DIALECT: 'mysql' as const,
+  DB_DIALECT: dbDialect,
+  DB_SSL:
+    process.env.DB_SSL === 'true' ||
+    (process.env.DB_HOST || '').includes('supabase') ||
+    (process.env.DATABASE_URL || '').includes('supabase'),
+  DB_SYNC: process.env.DB_SYNC === 'true',
   DB_LOGGING: process.env.DB_LOGGING === 'true',
   DB_POOL_MAX: parseInt(process.env.DB_POOL_MAX || '10', 10),
   DB_POOL_MIN: parseInt(process.env.DB_POOL_MIN || '0', 10),
@@ -39,4 +50,3 @@ export const env = {
 } as const;
 
 export type Environment = typeof env;
-

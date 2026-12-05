@@ -42,14 +42,14 @@ export class Wishlist
 Wishlist.init(
   {
     id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
       allowNull: false,
       comment: 'Primary key for wishlist entry',
     },
     customer_id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: false,
       references: {
         model: 'customers',
@@ -60,7 +60,7 @@ Wishlist.init(
       comment: 'Foreign key referencing customer',
     },
     service_id: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: false,
       references: {
         model: 'services',
@@ -85,7 +85,6 @@ Wishlist.init(
     updatedAt: false, // Wishlist entries only track insertion date
     underscored: true,
     createdAt: 'created_at',
-    engine: 'InnoDB',
     indexes: [
       // Enforces: "Prevent duplicate wishlist entries"
       {

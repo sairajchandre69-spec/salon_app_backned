@@ -1,5 +1,6 @@
 import { Op } from 'sequelize';
 import { Staff, Booking, Service, Customer } from '../models';
+import { env } from '../config/env';
 import { NotFoundError, ConflictError } from '../utils/errors';
 
 export interface CreateStaffInput {
@@ -101,16 +102,18 @@ export class StaffService {
       where.is_active = options.is_active;
     }
 
+    const likeOp = env.DB_DIALECT === 'postgres' ? Op.iLike : Op.like;
+
     if (options.specialization) {
-      where.specialization = { [Op.like]: `%${options.specialization.trim()}%` };
+      where.specialization = { [likeOp]: `%${options.specialization.trim()}%` };
     }
 
     if (options.search && options.search.trim()) {
       const searchTerm = `%${options.search.trim()}%`;
       where[Op.or as unknown as string] = [
-        { name: { [Op.like]: searchTerm } },
-        { email: { [Op.like]: searchTerm } },
-        { phone: { [Op.like]: searchTerm } },
+        { name: { [likeOp]: searchTerm } },
+        { email: { [likeOp]: searchTerm } },
+        { phone: { [likeOp]: searchTerm } },
       ];
     }
 
